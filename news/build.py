@@ -55,7 +55,8 @@ PH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="
 # ---------------------------------------------------------------- news page
 def cover(item, cls='cover'):
     if item.get('cover'):
-        return (f'<div class="{cls}"><img src="media/news/{item["cover"]}" alt="{esc(item.get("alt", ""))}" loading="lazy" width="1280" height="720"></div>')
+        src = item["cover"] if item["cover"].startswith("http") else "media/news/" + item["cover"]
+        return (f'<div class="{cls}"><img src="{esc(src)}" alt="{esc(item.get("alt", ""))}" loading="lazy" width="1280" height="720"></div>')
     return (f'<div class="{cls} is-placeholder" role="img" aria-label="{esc(item.get("alt", "Cover image"))}">'
             f'<div class="ph">{PH_ICON}<span>{esc(item.get("coverLabel", "Cover image"))}</span></div></div>')
 

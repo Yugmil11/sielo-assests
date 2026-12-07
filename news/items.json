@@ -23,9 +23,8 @@
       "description": "An authored article on why people with disabilities must shape assistive products from the first sketch onward.",
       "url": "https://www.forbes.com/councils/forbestechcouncil/2026/07/21/why-user-centered-design-is-essential-in-assistive-robotics/",
       "category": "Articles",
-      "cover": "cover-testing.webp",
-      "coverLabel": "Sielo user-testing photo",
-      "alt": "A Sielo Robotics team member testing Arlo with a wheelchair user at a table",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_79d444f52d9a4cfd8b967db08148ec1f~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/forbes-user-centered-design.jpg",
+      "alt": "Image from the Forbes Technology Council article",
       "tier": "grid"
     },
     {
@@ -37,10 +36,14 @@
       "description": "National reporting on Arlo, the Ottawa team and what the arm means for the people who use it.",
       "url": "https://www.cbc.ca/news/canada/ottawa/ottawa-company-develops-robotic-arm-to-lend-a-hand-to-people-with-disabilities-9.7274476",
       "category": "In the Media",
-      "cover": "cover-user-banner.webp",
-      "coverLabel": "Sielo demonstration photo",
-      "alt": "A wheelchair user operating the Arlo robotic arm beside a Sielo Robotics banner",
-      "related": [{ "label": "Watch the CBC video", "url": "https://www.youtube.com/watch?v=hbOmwotQdYo" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_f618a598592c4ebd8f48daf5301264c7~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/cbc-arlo.jpg",
+      "alt": "CBC News photo of a wheelchair user with the Arlo robotic arm",
+      "related": [
+        {
+          "label": "Watch the CBC video",
+          "url": "https://www.youtube.com/watch?v=hbOmwotQdYo"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -52,10 +55,14 @@
       "description": "Television feature on Sielo's origins and the push to make assistive robotics affordable.",
       "url": "https://www.youtube.com/watch?v=7O1MiVx5IyY",
       "category": "In the Media",
-      "cover": null,
-      "coverLabel": "CTV video still",
-      "alt": "CTV News feature on Sielo Robotics",
-      "related": [{ "label": "Alternate CTV edit", "url": "https://www.youtube.com/watch?v=DdXh14nXOTU" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_c92580d2292048a694192c785c789f58~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/ctv-arlo.jpg",
+      "alt": "Still from the CTV News feature showing the Arlo robotic arm in use",
+      "related": [
+        {
+          "label": "Alternate CTV edit",
+          "url": "https://www.youtube.com/watch?v=DdXh14nXOTU"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -67,10 +74,14 @@
       "description": "Founder recognition at Youth Ottawa's 21 Under 21 Awards and a look at Sielo's growth.",
       "url": "https://www.uottawa.ca/faculty-engineering/news-all/seven-uottawa-students-inspire-21-under-21-awards",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "uOttawa award portrait",
-      "alt": "University of Ottawa 21 Under 21 award recipient portrait",
-      "related": [{ "label": "Édition française", "url": "https://www.uottawa.ca/etudes/toutes-nouvelles/gala-prix-21-sous-21-sept-etudiantes-etudiants-luniversite-dottawa-lhonneur" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_43d4b09a8aa74f9ab0520c18e207105c~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/uottawa-21-under-21.jpg",
+      "alt": "University of Ottawa collage of its 21 Under 21 award recipients",
+      "related": [
+        {
+          "label": "Édition française",
+          "url": "https://www.uottawa.ca/etudes/toutes-nouvelles/gala-prix-21-sous-21-sept-etudiantes-etudiants-luniversite-dottawa-lhonneur"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -82,10 +93,14 @@
       "description": "Official award recipient profiles from Youth Ottawa.",
       "url": "https://www.youthottawa.ca/celebrating-the-21-under-21-award-winners-meet-the-young-leaders-shaping-ottawa-2/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Official award portrait",
-      "alt": "Youth Ottawa 21 Under 21 award winner portrait",
-      "related": [{ "label": "Gala program", "url": "https://fliphtml5.com/YouthOttawa/2026---21-Under-21-Gala-Program/" }],
+      "cover": "cover-booth-talk.webp",
+      "alt": "A Sielo Robotics team member talking with guests beside the Sielo banner",
+      "related": [
+        {
+          "label": "Gala program",
+          "url": "https://fliphtml5.com/YouthOttawa/2026---21-Under-21-Gala-Program/"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -97,9 +112,8 @@
       "description": "Interview with award recipients, including a Sielo founder, on closing the gender gap in STEM.",
       "url": "https://thefulcrum.ca/features/ottawa-21-under-21-winners-tackle-stem-gender-gap/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Fulcrum article photo",
-      "alt": "The Fulcrum feature on Ottawa 21 Under 21 winners",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_1c63fdac08394a8e9a65cf923e8220cb~mv2.png/v1/fill/w_960,h_540,al_c,q_85,enc_auto/fulcrum-21-under-21.png",
+      "alt": "The Fulcrum photo of three Ottawa 21 Under 21 winners",
       "tier": "grid"
     },
     {
@@ -126,7 +140,6 @@
       "url": "https://www.bruyere.org/en/blog/SieloRobotics_advances_robotic_arm_8-80_initiative?ly=4",
       "category": "Research",
       "cover": "cover-user-cup.webp",
-      "coverLabel": "Sielo photo from the collaboration",
       "alt": "A wheelchair user drinking from a cup held by the Arlo robotic arm",
       "tier": "grid"
     },
@@ -139,10 +152,14 @@
       "description": "The founding story: co-design with people with limited mobility, research and entrepreneurship.",
       "url": "https://www.uottawa.ca/faculty-engineering/news-all/student-startups-uottawa-assistive-robotics-co-designed-people-limited-mobility",
       "category": "In the Media",
-      "cover": "cover-team.webp",
-      "coverLabel": "Sielo team photo",
-      "alt": "The Sielo Robotics team gathered around a wheelchair user testing Arlo",
-      "related": [{ "label": "Édition française", "url": "https://www.uottawa.ca/etudes/toutes-nouvelles/jeune-entreprise-etudiante-concoit-bras-robotique-dassistance-personnes-mobilite" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_3e9d7a8f25504ef29fe7a790a5a5114e~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/uottawa-student-startups.jpg",
+      "alt": "University of Ottawa photo of the Sielo Robotics team with Arlo users",
+      "related": [
+        {
+          "label": "Édition française",
+          "url": "https://www.uottawa.ca/etudes/toutes-nouvelles/jeune-entreprise-etudiante-concoit-bras-robotique-dassistance-personnes-mobilite"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -154,9 +171,8 @@
       "description": "Profiles of the founders in the Mobility Unlimited Hub's third cohort, including Sielo.",
       "url": "https://www.marsdd.com/our-story/third-cohort-mobility-unlimited-hub/",
       "category": "In the Media",
-      "cover": null,
-      "coverLabel": "MaRS cohort illustration",
-      "alt": "MaRS Mobility Unlimited Hub third cohort illustration",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_c16bd23d38624f759726899fbe4a0951~mv2.webp/v1/fill/w_960,h_540,al_c,q_85,enc_auto/mars-cohort-3.webp",
+      "alt": "MaRS illustration of the Mobility Unlimited Hub third cohort",
       "tier": "grid"
     },
     {
@@ -168,9 +184,8 @@
       "description": "A conversation about assistive robotics, intelligent control and designing for independence.",
       "url": "https://interfaice.substack.com/p/designing-independence-an-interview",
       "category": "In the Media",
-      "cover": "cover-arlo-render.webp",
-      "coverLabel": "Sielo Arlo image",
-      "alt": "Arlo robotic arm reaching for an orange ball on a table beside a power wheelchair",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_8f162a5b37bc435391350f7d42e67d5e~mv2.png/v1/fill/w_960,h_540,al_c,q_85,enc_auto/interfaice.png",
+      "alt": "interf[ai]ce publication title card",
       "tier": "grid"
     },
     {
@@ -182,12 +197,17 @@
       "description": "The official selection announcement naming Sielo Robotics among the third cohort.",
       "url": "https://toyotamobilityfoundation.org/en/press-room/pressrelease11122026",
       "category": "In the Media",
-      "cover": null,
-      "coverLabel": "Official cohort graphic",
-      "alt": "Mobility Unlimited Hub Toronto third cohort announcement",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_d3b5485cf02b4a73963ccfb2957403e2~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/mobility-unlimited-hub.jpg",
+      "alt": "Toyota Mobility Foundation Mobility Unlimited Hub graphic",
       "related": [
-        { "label": "MaRS version", "url": "https://www.marsdd.com/media-centre/toyota-mobility-foundation-and-mars-select-participants-for-mobility-unlimited-hub-torontos-third-cohort/" },
-        { "label": "Press release (PDF)", "url": "https://toyotamobilityfoundation.org/assets/pressrelease/pressrelease11122026.pdf" }
+        {
+          "label": "MaRS version",
+          "url": "https://www.marsdd.com/media-centre/toyota-mobility-foundation-and-mars-select-participants-for-mobility-unlimited-hub-torontos-third-cohort/"
+        },
+        {
+          "label": "Press release (PDF)",
+          "url": "https://toyotamobilityfoundation.org/assets/pressrelease/pressrelease11122026.pdf"
+        }
       ],
       "tier": "grid"
     },
@@ -200,9 +220,8 @@
       "description": "Industry coverage of the cohort selection.",
       "url": "https://www.canadianmanufacturing.com/manufacturing/toyota-mobility-foundation-and-mars-select-participants-for-mobility-unlimited-hub-torontos-next-cohort-322821/",
       "category": "In the Media",
-      "cover": null,
-      "coverLabel": "Cohort graphic",
-      "alt": "Canadian Manufacturing coverage of the Mobility Unlimited Hub cohort",
+      "cover": "cover-event-team.webp",
+      "alt": "The Sielo Robotics team and Arlo users gathered at an event",
       "tier": "grid"
     },
     {
@@ -214,9 +233,8 @@
       "description": "Accessibility-technology coverage of the cohort, with a discussion of Arlo.",
       "url": "https://doubletaponair.com/toyota-mobility-foundation-and-mars-pick-10-assistive-tech-startups-for-toronto-hub/",
       "category": "In the Media",
-      "cover": "cover-arlo-chair.webp",
-      "coverLabel": "Sielo product image",
-      "alt": "Arlo robotic arm mounted on a power wheelchair",
+      "cover": "cover-user-arlo.webp",
+      "alt": "A wheelchair user smiling beside the Arlo robotic arm mounted on his chair",
       "tier": "grid"
     },
     {
@@ -228,9 +246,8 @@
       "description": "Local technology roundup that includes Sielo's Mobility Unlimited Hub selection.",
       "url": "https://obj.ca/lockheed-martin-boosting-production-in-kanata-and-other-tech-news/",
       "category": "In the Media",
-      "cover": "cover-arlo-render.webp",
-      "coverLabel": "Sielo product image",
-      "alt": "Arlo robotic arm beside a power wheelchair",
+      "cover": "cover-arlo-chair.webp",
+      "alt": "Arlo robotic arm mounted on a power wheelchair",
       "tier": "grid"
     },
     {
@@ -256,9 +273,8 @@
       "description": "French-language reporting on Arlo and independent everyday activity.",
       "url": "https://pepinieremedias.ca/2026/10/04/arlo-le-bras-robotise-qui-accroit-lautonomie-des-personnes-a-mobilite-reduite/",
       "category": "In the Media",
-      "cover": null,
-      "coverLabel": "Photo: Félix Arseneau (permission required)",
-      "alt": "Pépinière Médias article on Arlo",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_5bb5aedc2f914ce9ab40706fec2a945d~mv2.png/v1/fill/w_960,h_540,al_c,q_85,enc_auto/pepiniere-arlo.png",
+      "alt": "Pépinière Médias illustration of the Arlo robotic arm",
       "lang": "fr",
       "tier": "grid"
     },
@@ -272,8 +288,7 @@
       "url": "https://www.ottown.ca/articles/ottawa-sielo-robotics-assistive-robotic-arm",
       "category": "In the Media",
       "cover": "cover-user-banner.webp",
-      "coverLabel": "Sielo product photo",
-      "alt": "A wheelchair user with the Arlo robotic arm",
+      "alt": "A wheelchair user with the Arlo robotic arm beside a Sielo Robotics banner",
       "tier": "grid"
     },
     {
@@ -285,9 +300,8 @@
       "description": "Technology coverage of Sielo's funding and product development.",
       "url": "https://www.eweek.com/fr/news/canada-sielo-assistive-robotic-arm/",
       "category": "In the Media",
-      "cover": "cover-arlo-chair.webp",
-      "coverLabel": "Sielo Arlo image",
-      "alt": "Arlo robotic arm mounted on a power wheelchair",
+      "cover": "cover-arlo-render.webp",
+      "alt": "Arlo robotic arm reaching for an object beside a power wheelchair",
       "tier": "grid"
     },
     {
@@ -299,9 +313,8 @@
       "description": "Sielo discussed in the context of disability support in New Zealand.",
       "url": "https://www.eweek.com/news/ai-robotic-arm-new-zealand-apac/",
       "category": "In the Media",
-      "cover": "cover-arlo-render.webp",
-      "coverLabel": "Sielo Arlo image",
-      "alt": "Arlo robotic arm reaching for an object",
+      "cover": "cover-arm-reach.webp",
+      "alt": "Close view of the Arlo robotic arm reaching",
       "tier": "grid"
     },
     {
@@ -313,9 +326,8 @@
       "description": "Coverage of the planned in-home trials.",
       "url": "https://calgarytribune.com/sielo-robotics-readies-arlo-assistive-robotic-arm-for-household-beta-tests/",
       "category": "In the Media",
-      "cover": "cover-user-cup.webp",
-      "coverLabel": "Sielo product photo",
-      "alt": "A wheelchair user drinking from a cup held by Arlo",
+      "cover": "cover-lab-testing.webp",
+      "alt": "A Sielo engineer adjusting the Arlo arm during a session with a wheelchair user",
       "tier": "grid"
     },
     {
@@ -355,9 +367,8 @@
       "description": "A plain-language summary drawing on Sielo, CBC, uOttawa and MaRS sources.",
       "url": "https://www.everydayabilities.org/review/news-sielo-arlo",
       "category": "In the Media",
-      "cover": "cover-user-cup.webp",
-      "coverLabel": "Sielo product photo",
-      "alt": "A wheelchair user drinking from a cup held by Arlo",
+      "cover": "cover-lab-session.webp",
+      "alt": "The Sielo team working with a wheelchair user during a testing session",
       "tier": "grid"
     },
     {
@@ -384,7 +395,6 @@
       "url": "https://dealroom.co/news/140215-sielo-robotics-raises-ca-1m-for-arlo-assistive-robotic-arm/",
       "category": "In the Media",
       "cover": "cover-team-chat.webp",
-      "coverLabel": "Sielo team image",
       "alt": "Sielo Robotics team members talking with wheelchair users in the lab",
       "tier": "grid"
     },
@@ -411,9 +421,8 @@
       "description": "An authored article on who should fund the training and learning that robots need.",
       "url": "https://www.forbes.com/councils/forbestechcouncil/2026/09/03/in-robotics-who-pays-for-a-robots-education/",
       "category": "Articles",
-      "cover": "cover-arlo-render.webp",
-      "coverLabel": "Sielo Arlo image",
-      "alt": "Arlo robotic arm reaching for an orange ball",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_715ec9ce4f7245c5a95b5befa1720fb7~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/forbes-robot-education.jpg",
+      "alt": "Image from the Forbes Technology Council article",
       "tier": "grid"
     },
     {
@@ -425,10 +434,14 @@
       "description": "Founder of the Year recognition for Evan Zeglinski-Spinney.",
       "url": "https://obj.ca/seven-startups-health-tech-robotics-bootstrap-awards/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Photo: Tia MacPherson for OBJ (permission required)",
-      "alt": "Bootstrap Awards event photograph",
-      "related": [{ "label": "Event gallery", "url": "https://obj.ca/gallery-bootstrap-awards/" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_c7b71f9c798a4c55bc04cb05242880d3~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/obj-bootstrap-awards.jpg",
+      "alt": "Ottawa Business Journal Bootstrap Awards image",
+      "related": [
+        {
+          "label": "Event gallery",
+          "url": "https://obj.ca/gallery-bootstrap-awards/"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -454,9 +467,8 @@
       "description": "Sielo wins the Validation category.",
       "url": "https://obj.ca/desjardins-elevator-pitch-competition-drives-entrepreneurial-energy-at-uottawa/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "OBJ competition photo",
-      "alt": "Desjardins Elevator Pitch Competition at uOttawa",
+      "cover": "cover-booth.webp",
+      "alt": "Two people beside the Sielo Robotics banner at a startup event",
       "tier": "grid"
     },
     {
@@ -469,11 +481,16 @@
       "url": "https://umtoday.ca/stories/stu-clark-new-venture-championships-crowns-2026-champions",
       "category": "Awards",
       "cover": "cover-team.webp",
-      "coverLabel": "Sielo team photo",
       "alt": "The Sielo Robotics team with a wheelchair user testing Arlo",
       "related": [
-        { "label": "Competition results", "url": "https://www.umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships" },
-        { "label": "Event program (PDF)", "url": "https://umanitoba.ca/asper/sites/asper/files/2026-04/nvc-event-program-2026.pdf#page=17" }
+        {
+          "label": "Competition results",
+          "url": "https://www.umanitoba.ca/asper/stu-clark-centre-for-entrepreneurship/stu-clark-new-venture-championships"
+        },
+        {
+          "label": "Event program (PDF)",
+          "url": "https://umanitoba.ca/asper/sites/asper/files/2026-04/nvc-event-program-2026.pdf#page=17"
+        }
       ],
       "tier": "grid"
     },
@@ -486,9 +503,8 @@
       "description": "National finalist announcement.",
       "url": "https://enactus.ca/student-entrepreneur/the-final-3-enactus-canadas-national-student-entrepreneur-showdown-in-montreal/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Official finalist image",
-      "alt": "Enactus Canada Student Entrepreneur final three",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_ba59dd690ca849589330b9d1b96741bd~mv2.png/v1/fill/w_960,h_540,al_c,q_85,enc_auto/enactus-top-3.png",
+      "alt": "Enactus Canada graphic introducing the top three finalists",
       "tier": "grid"
     },
     {
@@ -500,9 +516,8 @@
       "description": "Top-12 national finalist profile.",
       "url": "https://enactus.ca/student-entrepreneur/meet-12-of-canadas-top-post-secondary-entrepreneurs/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Official finalist portrait",
-      "alt": "Enactus Canada top 12 student entrepreneurs",
+      "cover": "cover-makerspace-team.webp",
+      "alt": "Sielo Robotics founders with two wheelchair users and an early arm prototype in a makerspace",
       "tier": "grid"
     },
     {
@@ -514,10 +529,14 @@
       "description": "Selection as one of 15 life science competition finalists.",
       "url": "https://innovationfactory.ca/innovation-factory-announces-finalists-for-2026-synapse-life-science-pitch-competition/",
       "category": "Awards",
-      "cover": null,
-      "coverLabel": "Official finalist graphic",
-      "alt": "Synapse Life Science Pitch Competition finalists",
-      "related": [{ "label": "Synapse competition site", "url": "https://synapselifescience.com/innovation-factory-announces-finalists-for-2026-synapse-life-science-pitch-competition/" }],
+      "cover": "https://static.wixstatic.com/media/a2e7aa_b67f938990f7423da3fbf224bd640907~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/synapse-finalists.jpg",
+      "alt": "Synapse Life Science Pitch Competition finalists graphic including Sielo Robotics",
+      "related": [
+        {
+          "label": "Synapse competition site",
+          "url": "https://synapselifescience.com/innovation-factory-announces-finalists-for-2026-synapse-life-science-pitch-competition/"
+        }
+      ],
       "tier": "grid"
     },
     {
@@ -529,9 +548,8 @@
       "description": "Industry commentary with a dedicated section on Sielo.",
       "url": "https://upnext.world/synapse-competition-medical-device-founders-build-for-buyers-not-labs/",
       "category": "In the Media",
-      "cover": "cover-testing.webp",
-      "coverLabel": "Sielo product image",
-      "alt": "Sielo team member testing Arlo with a user",
+      "cover": "cover-lab-team.webp",
+      "alt": "Sielo team members watching a wheelchair user operate the arm",
       "tier": "grid"
     },
     {
@@ -585,9 +603,8 @@
       "description": "Public description of collaborative robotics research with Sielo.",
       "url": "https://www.mitacs.ca/our-projects/reinforcement-learning-based-assistive-robotic-arm-control-and-path-planning-automization/",
       "category": "Research",
-      "cover": "cover-arlo-render.webp",
-      "coverLabel": "Sielo research image",
-      "alt": "Arlo robotic arm reaching for an orange ball during testing",
+      "cover": "cover-testing.webp",
+      "alt": "A Sielo engineer testing Arlo with a user at a table",
       "tier": "grid"
     },
     {
@@ -599,9 +616,8 @@
       "description": "Research record on teleoperation and autonomy software for assistive robotics.",
       "url": "https://www.mitacs.ca/fr-ca/nos-projets/assistive-robotics-teleoperation-and-autonomy-software-integration/",
       "category": "Research",
-      "cover": "cover-testing.webp",
-      "coverLabel": "Sielo engineering photo",
-      "alt": "Sielo engineer testing Arlo with a user at a table",
+      "cover": "cover-lab-laptop.webp",
+      "alt": "A Sielo engineer reviewing software on a laptop with a wheelchair user",
       "tier": "grid"
     },
     {
@@ -658,7 +674,12 @@
       "cover": null,
       "coverLabel": "Text link",
       "alt": "Government of Canada grants records",
-      "related": [{ "label": "IRAP record", "url": "https://search.open.canada.ca/grants/record/nrc-cnrc%2C172-2024-2025-Q4-1028239%2Ccurrent" }],
+      "related": [
+        {
+          "label": "IRAP record",
+          "url": "https://search.open.canada.ca/grants/record/nrc-cnrc%2C172-2024-2025-Q4-1028239%2Ccurrent"
+        }
+      ],
       "tier": "archive"
     },
     {
@@ -785,7 +806,12 @@
       "cover": null,
       "coverLabel": "Competition photograph",
       "alt": "2024 Entrepreneurship Concepts Competition",
-      "related": [{ "label": "Édition française", "url": "https://www.uottawa.ca/faculte-genie/toutes-nouvelles/reves-jeunes-entreprises-deviennent-realite-lors-ledition-2024-competition" }],
+      "related": [
+        {
+          "label": "Édition française",
+          "url": "https://www.uottawa.ca/faculte-genie/toutes-nouvelles/reves-jeunes-entreprises-deviennent-realite-lors-ledition-2024-competition"
+        }
+      ],
       "tier": "former-name"
     },
     {
