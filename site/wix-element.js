@@ -24,7 +24,7 @@
     ? new URL('.', document.currentScript.src).href
     : 'https://yugmil11.github.io/sielo-assests/site/';
   var TAG = 'sielo-arlo-site';
-  var VERSION = '20261207a'; // bumped on every deploy so Wix and browsers fetch fresh files
+  var VERSION = '20261207b'; // bumped on every deploy so Wix and browsers fetch fresh files
   var BODIES = { home: 'body.html', contact: 'contact-body.html', involved: 'involved-body.html', terms: 'terms-body.html', privacy: 'privacy-body.html', news: 'news-body.html', article: 'article-body.html' };
   // Inside the Wix editor the preview frame is sized to its own content, so any height expressed in
   // viewport units (100vh, 300vh …) grows with the page and the element's measured height runs away.
@@ -39,6 +39,8 @@
     } catch (e) {}
     return false;
   }
+  // Set to true once the Wix pages /news and /wheelchair-mounted-robotic-arms exist; until then links to them are hidden.
+  var NEWS_LIVE = false;
   var IN_EDITOR = editorMode();
   var EDITOR_CSS = '\n.sielo{min-height:0!important}' +
     '\n.sielo-page{min-height:900px!important}' +
@@ -137,6 +139,7 @@
           var href = a.getAttribute('href');
           var m = href.match(/^(index\.html|contact\.html|get-involved\.html|terms\.html|privacy\.html|news\.html|article\.html)(.*)$/);
           if (!m) return;
+          if (!NEWS_LIVE && (m[1] === 'news.html' || m[1] === 'article.html') && page !== 'news' && page !== 'article') { a.remove(); return; }
           var target = urls[m[1]], rest = m[2] || '';
           a.setAttribute('href', (target === '/' && rest.charAt(0) === '#') ? '/' + rest : target + rest);
         });
