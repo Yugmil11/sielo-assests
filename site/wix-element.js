@@ -24,7 +24,7 @@
     ? new URL('.', document.currentScript.src).href
     : 'https://yugmil11.github.io/sielo-assests/site/';
   var TAG = 'sielo-arlo-site';
-  var VERSION = '20261207b'; // bumped on every deploy so Wix and browsers fetch fresh files
+  var VERSION = '20261207c'; // bumped on every deploy so Wix and browsers fetch fresh files
   var BODIES = { home: 'body.html', contact: 'contact-body.html', involved: 'involved-body.html', terms: 'terms-body.html', privacy: 'privacy-body.html', news: 'news-body.html', article: 'article-body.html' };
   // Inside the Wix editor the preview frame is sized to its own content, so any height expressed in
   // viewport units (100vh, 300vh …) grows with the page and the element's measured height runs away.
@@ -40,7 +40,7 @@
     return false;
   }
   // Set to true once the Wix pages /news and /wheelchair-mounted-robotic-arms exist; until then links to them are hidden.
-  var NEWS_LIVE = false;
+  var NEWS_LIVE = true;
   var IN_EDITOR = editorMode();
   var EDITOR_CSS = '\n.sielo{min-height:0!important}' +
     '\n.sielo-page{min-height:900px!important}' +
