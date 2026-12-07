@@ -5,6 +5,7 @@ bullet (Wix's bullet glyph) become list items, '(a)/(i)' lines become indented s
 import html, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+if (ROOT / 'site' / 'wix-element.js').exists(): ROOT = ROOT / 'site'   # deploy repo layout
 EMAIL = re.compile(r'([\w.+-]+@[\w-]+(?:\.[\w-]+)+)')
 URL = re.compile(r'(https?://[^\s"\']+?)(?=[\s"\')]|$)')
 
@@ -59,6 +60,7 @@ NAV = '''<nav class="sielo-subnav">
       <a href="index.html" class="pill">Home</a>
       <a href="index.html#people" class="pill">People</a>
       <a href="index.html#faq" class="pill">FAQ</a>
+      <a href="news.html" class="pill">News</a>
       <a href="contact.html" class="pill">Contact</a>
     </div>
     <a href="https://calendly.com/evanzeglinskispinney/product-demo" target="_blank" rel="noopener" class="btn-nav">Book a Demo</a>
@@ -68,6 +70,7 @@ FOOTER = '''<footer class="sielo-footer">
   <div class="inner">
     <img src="media/logo.png" alt="Sielo Robotics">
     <div class="links">
+      <a href="news.html">News &amp; Insights</a>
       <a href="contact.html">Contact Us</a>
       <a href="terms.html">Terms of Use</a>
       <a href="privacy.html">Privacy Policy</a>
@@ -110,7 +113,7 @@ def standalone(title, frag, version):
 if __name__ == '__main__':
     version = re.search(r"VERSION = '([^']+)'", (ROOT / 'wix-element.js').read_text()).group(1)
     for key, title, builder in [('terms', 'Terms of Use', build_terms), ('privacy', 'Privacy Policy', build_privacy)]:
-        lines = [l.strip() for l in (ROOT / 'legal' / f'{key}.txt').read_text(encoding='utf-8').split('\n') if l.strip()]
+        lines = [l.strip() for l in (pathlib.Path(__file__).resolve().parent / f'{key}.txt').read_text(encoding='utf-8').split('\n') if l.strip()]
         frag = fragment(key, title, builder(lines))
         (ROOT / f'{key}-body.html').write_text(frag, encoding='utf-8')
         (ROOT / f'{key}.html').write_text(standalone(title, frag, version), encoding='utf-8')

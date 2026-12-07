@@ -317,3 +317,131 @@ body.sielo-body{margin:0;background:#fcfcfd;overflow-x:hidden}
 .sielo.is-formcompact .sielo-legal h2{font-size:20px}
 .sielo.is-formcompact .sielo-legal p.sub{padding-left:18px}
 .sielo.is-formcompact .sielo-footer,.sielo.is-compact .sielo-footer{padding:40px 20px 48px}
+
+/* ---------- News & Insights ---------- */
+.sielo .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sielo .ext{font-size:.78em;opacity:.55;margin-left:1px}
+.sielo-news{flex:1;padding:clamp(40px,6vw,80px) clamp(20px,5vw,64px) clamp(72px,9vw,120px);background:linear-gradient(180deg,#fcfcfd 0%,#f5f8fb 100%)}
+.sielo-news>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.sielo-news .head{text-align:center;margin-bottom:40px}
+.sielo-news .head .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#f28a5c}
+.sielo-news h1{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(38px,5vw,60px);line-height:1.04;letter-spacing:-.01em;color:#192042}
+.sielo-news .head .sub{max-width:640px;margin:16px auto 0;font-size:17px;line-height:1.6;color:#5c6270;text-wrap:pretty}
+.sielo-news .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px}
+.sielo-news .chip{padding:9px 18px;border-radius:999px;border:1.5px solid rgba(25,32,66,.12);background:#fff;color:#192042;font-size:14px;font-weight:600;cursor:pointer;transition:background .25s ease,border-color .25s ease,color .25s ease}
+.sielo-news .chip:hover{border-color:rgba(25,32,66,.35)}
+.sielo-news .chip.is-active{background:#192042;border-color:#192042;color:#fff}
+.sielo-news .chip:focus-visible,.sielo-news a:focus-visible{outline:2px solid #81D4FA;outline-offset:3px}
+/* featured */
+.sielo-news .featured{display:grid;grid-template-columns:1.25fr 1fr;background:#fff;border:1px solid rgba(25,32,66,.08);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(25,32,66,.35);transition:transform .3s ease,box-shadow .3s ease}
+.sielo-news .featured:hover{transform:translateY(-3px);box-shadow:0 26px 48px -26px rgba(25,32,66,.45)}
+.sielo-news .featured .cover{aspect-ratio:16/10;min-height:100%;background:#eef1f6}
+.sielo-news .featured .cover img{width:100%;height:100%;object-fit:cover}
+.sielo-news .featured .body{padding:clamp(28px,3.5vw,48px);display:flex;flex-direction:column;justify-content:center}
+.sielo-news .featured .tag{font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#f28a5c;margin-bottom:14px}
+.sielo-news .featured h2{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.18;letter-spacing:-.005em;color:#192042}
+.sielo-news .featured .desc{margin-top:14px;font-size:16px;line-height:1.65;color:#3b4258;text-wrap:pretty}
+.sielo-news .featured .meta{margin-top:18px;font-size:13px;color:#7b818c;display:flex;gap:8px;flex-wrap:wrap}
+.sielo-news .featured .more{margin-top:22px;font-weight:700;color:#192042;font-size:15px}
+.sielo-news .featured:hover .more{color:#f28a5c}
+/* grid */
+.sielo-news .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.sielo-news .card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(25,32,66,.08);border-radius:18px;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
+.sielo-news .card:hover{transform:translateY(-3px);box-shadow:0 22px 40px -28px rgba(25,32,66,.4)}
+.sielo-news .card[hidden]{display:none}
+.sielo-news .card .cover-link{display:block}
+.sielo-news .cover{position:relative;aspect-ratio:16/9;background:#eef1f6;overflow:hidden}
+.sielo-news .cover img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.sielo-news .card:hover .cover img{transform:scale(1.04)}
+.sielo-news .cover.is-placeholder{background:linear-gradient(135deg,#eceff4,#e3e8ef)}
+.sielo-news .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:#7b818c;font-size:12.5px;font-weight:600}
+.sielo-news .ph svg{width:30px;height:30px;color:#9aa1ad}
+.sielo-news .card .body{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.sielo-news .card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#5c6270;font-weight:600}
+.sielo-news .card .meta .cat{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#192042;background:rgba(129,212,250,.3);padding:3px 9px;border-radius:999px}
+.sielo-news .lang{font-size:10.5px;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:5px;background:#FDE4D8;color:#192042}
+.sielo-news .card h3{margin-top:10px;font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:18px;line-height:1.28;letter-spacing:-.005em;color:#192042}
+.sielo-news .card h3 a:hover{color:#f28a5c}
+.sielo-news .card .desc{margin-top:8px;font-size:14.5px;line-height:1.6;color:#3b4258;text-wrap:pretty}
+.sielo-news .related{margin-top:10px;font-size:13px;color:#5c6270;line-height:1.6}
+.sielo-news .related a{color:#192042;text-decoration:underline;text-decoration-color:rgba(129,212,250,.9);text-underline-offset:3px}
+.sielo-news .former-tag{margin-top:10px;font-size:12px;color:#7b818c;font-style:italic}
+.sielo-news .card .date{margin-top:auto;padding-top:14px;font-size:13px;color:#7b818c}
+.sielo-news .empty{text-align:center;color:#5c6270;padding:40px 0}
+/* archive lists */
+.sielo-news .archive,.sielo-news .former{margin-top:64px;padding-top:40px;border-top:1px solid rgba(25,32,66,.1)}
+.sielo-news .archive h2,.sielo-news .former h2{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(22px,2.2vw,28px);line-height:1.2;color:#192042}
+.sielo-news .note{margin-top:8px;max-width:720px;font-size:14.5px;line-height:1.6;color:#5c6270}
+.sielo-news .archive ul,.sielo-news .former ul{list-style:none;margin:22px 0 0;padding:0}
+.sielo-news .archive li,.sielo-news .former li{display:grid;grid-template-columns:200px 1fr auto;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(25,32,66,.07);font-size:14.5px;line-height:1.5}
+.sielo-news .archive li[hidden],.sielo-news .former li[hidden]{display:none}
+.sielo-news .archive li .pub,.sielo-news .former li .pub{font-weight:600;color:#5c6270;font-size:13.5px}
+.sielo-news .archive li a,.sielo-news .former li a{color:#192042}
+.sielo-news .archive li a:hover,.sielo-news .former li a:hover{color:#f28a5c}
+.sielo-news .archive li .date,.sielo-news .former li .date{font-size:13px;color:#7b818c;white-space:nowrap}
+.sielo-news .dot{color:#b8bdc7;margin:0 2px}
+/* compact */
+.sielo.is-formcompact .sielo-news{padding:36px 20px 72px}
+.sielo.is-formcompact .sielo-news h1{font-size:38px}
+.sielo.is-formcompact .sielo-news .featured{grid-template-columns:1fr}
+.sielo.is-formcompact .sielo-news .featured .cover{aspect-ratio:16/9;min-height:0}
+.sielo.is-formcompact .sielo-news .grid{grid-template-columns:1fr;gap:18px}
+.sielo.is-formcompact .sielo-news .archive li,.sielo.is-formcompact .sielo-news .former li{grid-template-columns:1fr;gap:4px}
+.sielo.is-tablet .sielo-news .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* ---------- Article ---------- */
+.sielo-article{flex:1;background:linear-gradient(180deg,#fcfcfd 0%,#f5f8fb 100%);padding-bottom:clamp(72px,9vw,120px)}
+.sielo-article .hero{padding:clamp(36px,5vw,64px) clamp(20px,5vw,64px) 0}
+.sielo-article .hero .inner{max-width:860px;margin:0 auto;text-align:center}
+.sielo-article .crumb{display:flex;justify-content:center;gap:10px;font-size:13px;font-weight:600;color:#7b818c}
+.sielo-article .crumb a{color:#192042}
+.sielo-article .crumb a:hover{color:#f28a5c}
+.sielo-article h1{margin-top:18px;font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.01em;color:#192042;text-wrap:balance}
+.sielo-article .hero .meta{margin-top:18px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:14px;color:#5c6270}
+.sielo-article .hero .cover{max-width:1240px;margin:36px auto 0}
+.sielo-article .hero .cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px;box-shadow:0 24px 50px -30px rgba(25,32,66,.45)}
+.sielo-article figcaption{margin-top:10px;font-size:13px;color:#7b818c;text-align:center}
+.sielo-article .layout{max-width:1240px;margin:clamp(36px,5vw,64px) auto 0;padding:0 clamp(20px,5vw,64px);display:grid;grid-template-columns:260px minmax(0,780px);gap:clamp(32px,5vw,80px);justify-content:center}
+.sielo-article .toc{position:sticky;top:92px;align-self:start;font-size:13.5px;line-height:1.5}
+.sielo-article .toc-title{font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#f28a5c;margin-bottom:12px}
+.sielo-article .toc ol{list-style:none;margin:0;padding:0;border-left:2px solid rgba(25,32,66,.1)}
+.sielo-article .toc li a{display:block;padding:6px 0 6px 14px;color:#5c6270;border-left:2px solid transparent;margin-left:-2px;transition:color .2s ease,border-color .2s ease}
+.sielo-article .toc li a:hover,.sielo-article .toc li a.is-active{color:#192042;border-left-color:#81D4FA}
+.sielo-article .body{color:#192042;min-width:0}
+.sielo-article .body .lead{font-size:20px;line-height:1.6;color:#192042;font-weight:500;text-wrap:pretty}
+.sielo-article .body p{margin:0 0 18px;font-size:17px;line-height:1.72;color:#3b4258;text-wrap:pretty}
+.sielo-article .body h2{margin:52px 0 16px;font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(24px,2.4vw,30px);line-height:1.2;letter-spacing:-.005em;scroll-margin-top:90px}
+.sielo-article .body h3{margin:30px 0 10px;font-weight:700;font-size:19px;line-height:1.3;color:#192042}
+.sielo-article .body ul{margin:0 0 20px;padding-left:24px}
+.sielo-article .body li{margin:0 0 8px;font-size:17px;line-height:1.65;color:#3b4258}
+.sielo-article .body li::marker{color:#81D4FA}
+.sielo-article .body strong{color:#192042}
+.sielo-article .fig{margin:32px 0}
+.sielo-article .fig img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:18px}
+.sielo-article .fig .ph{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,#eceff4,#e3e8ef);border:1.5px dashed rgba(25,32,66,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#7b818c;font-size:13px;font-weight:600}
+.sielo-article .fig .ph svg{width:34px;height:34px;color:#9aa1ad}
+.sielo-article .facts{margin:28px 0;padding:24px 28px;border-radius:18px;background:#D1F1FD;border:1px solid rgba(25,32,66,.06)}
+.sielo-article .facts-title{font-size:12px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#192042;margin-bottom:12px}
+.sielo-article .facts ul{margin:0;padding-left:20px;columns:2;column-gap:28px}
+.sielo-article .facts li{font-size:15.5px;color:#192042;break-inside:avoid}
+.sielo-article .cta{margin-top:56px;padding:32px;border-radius:22px;background:#192042;color:#fff}
+.sielo-article .cta-title{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:24px;color:#fff;margin-bottom:8px}
+.sielo-article .cta p{color:rgba(255,255,255,.82);font-size:16px;margin-bottom:0}
+.sielo-article .cta .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.sielo-article .cta .btn-dark{background:#FAA781;color:#192042}
+.sielo-article .cta .btn-dark:hover{background:#f28a5c;color:#192042}
+.sielo-article .cta .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.sielo-article .cta .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.08);color:#fff}
+.sielo-article .back{margin-top:32px;font-weight:600}
+.sielo-article .back a:hover{color:#f28a5c}
+.sielo.is-formcompact .sielo-article .layout,.sielo.is-tablet .sielo-article .layout{grid-template-columns:minmax(0,1fr)}
+.sielo.is-formcompact .sielo-article .toc,.sielo.is-tablet .sielo-article .toc{position:static;margin-bottom:8px}
+.sielo.is-formcompact .sielo-article .toc ol{columns:1}
+.sielo.is-tablet .sielo-article .toc ol{columns:2;column-gap:32px}
+.sielo.is-formcompact .sielo-article h1{font-size:32px}
+.sielo.is-formcompact .sielo-article .hero{padding:32px 20px 0}
+.sielo.is-formcompact .sielo-article .layout{padding:0 20px}
+.sielo.is-formcompact .sielo-article .body p,.sielo.is-formcompact .sielo-article .body li{font-size:16px}
+.sielo.is-formcompact .sielo-article .facts ul{columns:1}
+.sielo.is-formcompact .sielo-article .cta{padding:24px}
+.sielo.is-formcompact .sielo-article .cta .btn{width:100%}

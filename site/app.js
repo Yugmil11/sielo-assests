@@ -540,11 +540,67 @@
         var v = el.getAttribute('src'); if (v && /^media\//.test(v)) el.setAttribute('src', base + v);
       });
     }
-    var fc = null;
-    function onResize() { var c = layoutWidth(root) < 760; if (c !== fc) { fc = c; root.classList.toggle('is-formcompact', c); } }
+    var fc = null, tb = null;
+    function onResize() {
+      var w = layoutWidth(root), c = w < 760, t = !c && w < 1080;
+      if (c !== fc) { fc = c; root.classList.toggle('is-formcompact', c); }
+      if (t !== tb) { tb = t; root.classList.toggle('is-tablet', t); }
+    }
     global.addEventListener('resize', onResize); onResize();
-    return { destroy: function () { global.removeEventListener('resize', onResize); } };
+
+    // article pages: highlight the "In this guide" entry for the section in view
+    var tocLinks = Array.prototype.slice.call(root.querySelectorAll('.sielo-article .toc a[href^="#"]'));
+    var tocObs = null;
+    if (tocLinks.length && global.IntersectionObserver) {
+      var heads = tocLinks.map(function (a) { return root.querySelector('#' + a.getAttribute('href').slice(1)); }).filter(Boolean);
+      var setActive = function (id) { tocLinks.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); }); };
+      tocObs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0 });
+      heads.forEach(function (h) { tocObs.observe(h); });
+      tocLinks.forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          var t = root.querySelector('#' + a.getAttribute('href').slice(1));
+          if (!t) return;
+          ev.preventDefault();
+          t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setActive(t.id);
+        });
+      });
+    }
+    return { destroy: function () { global.removeEventListener('resize', onResize); if (tocObs) tocObs.disconnect(); } };
   }
 
-  global.SieloSite = { mount: mount, mountForm: mountForm, mountPage: mountPage, TESTIMONIALS: TESTIMONIALS, FAQS: FAQS };
+  // News & Insights: everything mountPage does, plus the category filter chips
+  function mountNews(root, opts) {
+    var page = mountPage(root, opts);
+    var chips = Array.prototype.slice.call(root.querySelectorAll('.sielo-news .chip'));
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.sielo-news [data-cat]'));
+    var featured = root.querySelector('.sielo-news .featured');
+    var grid = root.querySelector('.sielo-news .grid');
+    var empty = root.querySelector('.sielo-news .empty');
+    var sections = Array.prototype.slice.call(root.querySelectorAll('.sielo-news .archive, .sielo-news .former'));
+    function apply(name) {
+      chips.forEach(function (c) { var on = c.getAttribute('data-filter') === name; c.classList.toggle('is-active', on); c.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var shownCards = 0;
+      cards.forEach(function (el) {
+        var show = name === 'All' || el.getAttribute('data-cat') === name;
+        el.hidden = !show;
+        if (show && el.classList.contains('card')) shownCards++;
+      });
+      if (featured) featured.hidden = !(name === 'All' || featured.getAttribute('data-cat') === name);
+      sections.forEach(function (s) {
+        var any = Array.prototype.some.call(s.querySelectorAll('li'), function (li) { return !li.hidden; });
+        s.hidden = !any;
+      });
+      if (empty) empty.hidden = !(shownCards === 0 && (!featured || featured.hidden));
+      if (grid) grid.hidden = shownCards === 0;
+    }
+    chips.forEach(function (c) { c.addEventListener('click', function () { apply(c.getAttribute('data-filter')); }); });
+    var m = /[?&]category=([^&#]+)/.exec(global.location.search);
+    if (m) { var want = decodeURIComponent(m[1].replace(/\+/g, ' ')); if (chips.some(function (c) { return c.getAttribute('data-filter') === want; })) apply(want); }
+    return page;
+  }
+
+  global.SieloSite = { mount: mount, mountForm: mountForm, mountPage: mountPage, mountNews: mountNews, TESTIMONIALS: TESTIMONIALS, FAQS: FAQS };
 })(window);
