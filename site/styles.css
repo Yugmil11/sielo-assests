@@ -448,3 +448,6 @@ body.sielo-body{margin:0;background:#fcfcfd;overflow-x:hidden}
 .sielo.is-formcompact .sielo-article .facts ul{columns:1}
 .sielo.is-formcompact .sielo-article .cta{padding:24px}
 .sielo.is-formcompact .sielo-article .cta .btn{width:100%}
+
+.sielo-news .cover.is-contain img{object-fit:contain}
+.sielo-news .card:hover .cover.is-contain img{transform:none}

@@ -1,5 +1,5 @@
 {
-  "_notes": "Source of truth for the News & Insights page. Run news/build.py after editing. Keys: id, publisher, date (display text), sortDate (YYYY-MM-DD, for the newest-first filters), title, description, url, category (Articles | In the Media | Research | Awards), cover (file under media/news/, or null for a labelled placeholder), coverLabel (text shown in the placeholder slot / image credit note), alt, related ([{label,url}]), tier (grid | archive | former-name), lang (en|fr).",
+  "_notes": "Source of truth for the News & Insights page. Run news/build.py after editing. Keys: id, publisher, date (display text), sortDate (YYYY-MM-DD, for the newest-first filters), title, description, url, category (Articles | In the Media | Research | Awards), cover (file under media/news/, or null for a labelled placeholder), coverLabel (text shown in the placeholder slot / image credit note), alt, related ([{label,url}]), tier (grid | archive | former-name), lang (en|fr). Optional: coverFit \"contain\" shows the whole image (for wide banners) on a coverBg colour instead of cropping it to 16:9.",
   "featured": {
     "id": "wheelchair-mounted-robotic-arms",
     "publisher": "Sielo Robotics",
@@ -93,15 +93,17 @@
       "description": "Official award recipient profiles from Youth Ottawa.",
       "url": "https://www.youthottawa.ca/celebrating-the-21-under-21-award-winners-meet-the-young-leaders-shaping-ottawa-2/",
       "category": "Awards",
-      "cover": "cover-booth-talk.webp",
-      "alt": "A Sielo Robotics team member talking with guests beside the Sielo banner",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_360d6687569e4fafb333c52aabaef929~mv2.png/v1/fill/w_1200,h_437,al_c,q_90,enc_auto/youth-ottawa-21-under-21.png",
+      "alt": "Youth Ottawa 21 Under 21 Awards Gala banner",
       "related": [
         {
           "label": "Gala program",
           "url": "https://fliphtml5.com/YouthOttawa/2026---21-Under-21-Gala-Program/"
         }
       ],
-      "tier": "grid"
+      "tier": "grid",
+      "coverFit": "contain",
+      "coverBg": "#07010d"
     },
     {
       "id": "fulcrum-21-under-21",
