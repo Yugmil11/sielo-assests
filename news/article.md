@@ -109,7 +109,7 @@ Sielo Robotics started in 2023 as an engineering design project at the Universit
 
 Arlo's development focuses on increasing functional independence, expanding the arm's working area and simplifying operation.
 
-{{image: cover-arlo-chair.webp | Arlo mounted on a power wheelchair. | Arlo wheelchair-mounted robotic arm attached to a power wheelchair}}
+{{image: cover-guide-arlo-detail.webp | Arlo mounted on a power wheelchair. | Arlo wheelchair-mounted robotic arm attached to a power wheelchair}}
 
 {{facts: Arlo at a glance}}
 - A maximum payload capacity of 2 kg
