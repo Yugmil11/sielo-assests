@@ -15,19 +15,6 @@
   },
   "items": [
     {
-      "id": "forbes-user-centered-design",
-      "publisher": "Forbes Technology Council",
-      "date": "July 21, 2026",
-      "sortDate": "2026-07-21",
-      "title": "Why User-Centered Design Is Essential In Assistive Robotics",
-      "description": "An authored article on why people with disabilities must shape assistive products from the first sketch onward.",
-      "url": "https://www.forbes.com/councils/forbestechcouncil/2026/07/21/why-user-centered-design-is-essential-in-assistive-robotics/",
-      "category": "Articles",
-      "cover": "https://static.wixstatic.com/media/a2e7aa_79d444f52d9a4cfd8b967db08148ec1f~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/forbes-user-centered-design.jpg",
-      "alt": "Image from the Forbes Technology Council article",
-      "tier": "grid"
-    },
-    {
       "id": "ctv-holiday-event-children",
       "publisher": "CTV News",
       "date": "December 12, 2026",
@@ -38,6 +25,19 @@
       "category": "In the Media",
       "cover": "https://static.wixstatic.com/media/a2e7aa_14607f8b368b471a8f0d4bdbfa986df2~mv2.jpeg/v1/fill/w_1120,h_630,al_r,q_88,enc_auto/ctv-holiday-event.jpg",
       "alt": "CTV News photo of a child using a joystick to guide the Arlo robotic arm toward a Christmas tree",
+      "tier": "grid"
+    },
+    {
+      "id": "forbes-user-centered-design",
+      "publisher": "Forbes Technology Council",
+      "date": "July 21, 2026",
+      "sortDate": "2026-07-21",
+      "title": "Why User-Centered Design Is Essential In Assistive Robotics",
+      "description": "An authored article on why people with disabilities must shape assistive products from the first sketch onward.",
+      "url": "https://www.forbes.com/councils/forbestechcouncil/2026/07/21/why-user-centered-design-is-essential-in-assistive-robotics/",
+      "category": "Articles",
+      "cover": "https://static.wixstatic.com/media/a2e7aa_79d444f52d9a4cfd8b967db08148ec1f~mv2.jpg/v1/fill/w_960,h_540,al_c,q_85,enc_auto/forbes-user-centered-design.jpg",
+      "alt": "Image from the Forbes Technology Council article",
       "tier": "grid"
     },
     {
