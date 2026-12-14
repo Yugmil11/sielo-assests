@@ -8,6 +8,9 @@ Run:  python3 news/build.py
 """
 import html, json, re, pathlib
 
+# Image slots marked {{placeholder: ...}} in article.md are hidden while this is False.
+SHOW_PLACEHOLDERS = False
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / 'site'
 SRC = pathlib.Path(__file__).resolve().parent
@@ -184,6 +187,8 @@ def build_article(md, f):
             parts = [p.strip() for p in l[len('{{image:'):].rstrip('}').split('|')]
             src, cap, alt = parts[0], parts[1] if len(parts) > 1 else '', parts[2] if len(parts) > 2 else ''
             out.append(f'<figure class="fig"><img src="media/news/{esc(src)}" alt="{esc(alt)}" loading="lazy" width="1280" height="720"><figcaption>{inline(cap)}</figcaption></figure>'); i += 1; continue
+        if l.startswith('{{placeholder:') and not SHOW_PLACEHOLDERS:
+            i += 1; continue  # slot kept in article.md, hidden on the site until real media exists
         if l.startswith('{{placeholder:'):
             parts = [p.strip() for p in l[len('{{placeholder:'):].rstrip('}').split('|')]
             note, label = parts[0], parts[1] if len(parts) > 1 else 'Image placeholder'
