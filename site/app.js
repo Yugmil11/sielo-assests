@@ -626,7 +626,7 @@
         c.classList.toggle('is-far', a > 2);
         c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
         var f = c.querySelector('iframe'); f.tabIndex = d === 0 ? 0 : -1;
-        if (a <= 1 && sec.__near) load(c);
+        if (a <= 2 && sec.__near) load(c);
       });
       // a reel that leaves the front is reset so it stops playing
       if (user && prev !== cur) { var pf = cards[prev].querySelector('iframe'); if (pf.getAttribute('src')) pf.setAttribute('src', pf.getAttribute('data-src')); }
