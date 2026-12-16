@@ -607,6 +607,63 @@
     return { destroy: function () { global.removeEventListener('resize', onResize); if (tocObs) tocObs.disconnect(); if (vidObs) vidObs.disconnect(); } };
   }
 
+  // Instagram reel wheel: one reel in front, neighbours blurred behind it. Each reel is Instagram's own
+  // embedded player, loaded only when it is at or next to the front.
+  function mountReels(root) {
+    var sec = root.querySelector('[data-reels]'); if (!sec) return null;
+    var cards = Array.prototype.slice.call(sec.querySelectorAll('.reel'));
+    var dotsBox = sec.querySelector('[data-reels-dots]');
+    var n = cards.length, cur = Math.min(1, n - 1), dots = [];
+    function load(c) { var f = c.querySelector('iframe'); if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+    function show(i, user) {
+      i = Math.max(0, Math.min(n - 1, i));
+      var prev = cur; cur = i;
+      cards.forEach(function (c, k) {
+        var d = k - cur, a = Math.abs(d);
+        c.style.setProperty('--d', d); c.style.setProperty('--a', a);
+        c.style.zIndex = String(10 - a);
+        c.classList.toggle('is-front', d === 0);
+        c.classList.toggle('is-far', a > 2);
+        c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+        var f = c.querySelector('iframe'); f.tabIndex = d === 0 ? 0 : -1;
+        if (a <= 1 && sec.__near) load(c);
+      });
+      // a reel that leaves the front is reset so it stops playing
+      if (user && prev !== cur) { var pf = cards[prev].querySelector('iframe'); if (pf.getAttribute('src')) pf.setAttribute('src', pf.getAttribute('data-src')); }
+      dots.forEach(function (b, k) { b.classList.toggle('is-active', k === cur); b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+      var p = sec.querySelector('[data-reels-prev]'), q = sec.querySelector('[data-reels-next]');
+      if (p) p.disabled = cur === 0; if (q) q.disabled = cur === n - 1;
+    }
+    cards.forEach(function (c, k) {
+      c.querySelector('.pick').addEventListener('click', function () { show(k, true); });
+      if (dotsBox) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Show reel ' + (k + 1)); b.addEventListener('click', function () { show(k, true); }); dotsBox.appendChild(b); dots.push(b); }
+    });
+    var pb = sec.querySelector('[data-reels-prev]'), nb = sec.querySelector('[data-reels-next]');
+    if (pb) pb.addEventListener('click', function () { show(cur - 1, true); });
+    if (nb) nb.addEventListener('click', function () { show(cur + 1, true); });
+    sec.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1, true); else if (e.key === 'ArrowRight') show(cur + 1, true); });
+    // swipe on the blurred side cards / the stage edges
+    var x0 = null, stage = sec.querySelector('.stage');
+    stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
+    // Instagram's player reports its own height; size each card to it
+    function onMsg(e) {
+      if (!/(^|\.)instagram\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+      var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+      if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
+      cards.forEach(function (c) { var f = c.querySelector('iframe'); if (f.contentWindow === e.source) { c.__h = Math.round(d.details.height); c.style.setProperty('--h', c.__h + 'px'); } });
+      var mx = 0; cards.forEach(function (c) { if (c.__h > mx) mx = c.__h; }); if (mx) stage.style.setProperty('--hmax', (mx + 24) + 'px');
+    }
+    global.addEventListener('message', onMsg);
+    var obs = null;
+    if (global.IntersectionObserver) {
+      obs = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { sec.__near = true; show(cur); obs.disconnect(); } }); }, { rootMargin: '600px 0px' });
+      obs.observe(sec);
+    } else sec.__near = true;
+    show(cur);
+    return { destroy: function () { global.removeEventListener('message', onMsg); if (obs) obs.disconnect(); } };
+  }
+
   // News & Insights: everything mountPage does, plus the category filter chips
   function mountNews(root, opts) {
     var page = mountPage(root, opts);
@@ -638,5 +695,5 @@
     return page;
   }
 
-  global.SieloSite = { mount: mount, mountForm: mountForm, mountPage: mountPage, mountNews: mountNews, TESTIMONIALS: TESTIMONIALS, FAQS: FAQS };
+  global.SieloSite = { mountReels: mountReels, mount: mount, mountForm: mountForm, mountPage: mountPage, mountNews: mountNews, TESTIMONIALS: TESTIMONIALS, FAQS: FAQS };
 })(window);

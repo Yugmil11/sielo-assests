@@ -25,7 +25,7 @@
     ? new URL('.', document.currentScript.src).href
     : 'https://yugmil11.github.io/sielo-assests/site/';
   var TAG = 'sielo-arlo-site';
-  var VERSION = '20261216b'; // bumped on every deploy so Wix and browsers fetch fresh files
+  var VERSION = '20261216c'; // bumped on every deploy so Wix and browsers fetch fresh files
   var BODIES = { home: 'body.html', contact: 'contact-body.html', involved: 'involved-body.html', terms: 'terms-body.html', privacy: 'privacy-body.html', news: 'news-body.html', article: 'article-body.html', about: 'about-body.html' };
   // Inside the Wix editor the preview frame is sized to its own content, so any height expressed in
   // viewport units (100vh, 300vh …) grows with the page and the element's measured height runs away.
@@ -153,6 +153,7 @@
           : page === 'news' ? window.SieloSite.mountNews(root, { base: BASE })
           : (page === 'terms' || page === 'privacy' || page === 'article' || page === 'about') ? window.SieloSite.mountPage(root, { base: BASE })
           : window.SieloSite.mountForm(root, { base: BASE, submit: el.submitToWix.bind(el) });
+        el.__reels = window.SieloSite.mountReels(root);
       }).catch(function (err) {
         el.innerHTML = '<p style="font-family:sans-serif;padding:24px">Sielo site failed to load: ' + err.message + '</p>';
       });
