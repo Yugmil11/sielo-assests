@@ -646,22 +646,13 @@
     var x0 = null, stage = sec.querySelector('.stage');
     stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     stage.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
-    // Instagram's player reports its own height; size each card to it
-    function onMsg(e) {
-      if (!/(^|\.)instagram\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
-      var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (err) { return; }
-      if (!d || d.type !== 'MEASURE' || !d.details || !d.details.height) return;
-      cards.forEach(function (c) { var f = c.querySelector('iframe'); if (f.contentWindow === e.source) { c.__h = Math.round(d.details.height); c.style.setProperty('--h', c.__h + 'px'); } });
-      var mx = 0; cards.forEach(function (c) { if (c.__h > mx) mx = c.__h; }); if (mx) stage.style.setProperty('--hmax', (mx + 24) + 'px');
-    }
-    global.addEventListener('message', onMsg);
     var obs = null;
     if (global.IntersectionObserver) {
       obs = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { sec.__near = true; show(cur); obs.disconnect(); } }); }, { rootMargin: '600px 0px' });
       obs.observe(sec);
     } else sec.__near = true;
     show(cur);
-    return { destroy: function () { global.removeEventListener('message', onMsg); if (obs) obs.disconnect(); } };
+    return { destroy: function () { if (obs) obs.disconnect(); } };
   }
 
   // News & Insights: everything mountPage does, plus the category filter chips

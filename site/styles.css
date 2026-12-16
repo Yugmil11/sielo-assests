@@ -537,25 +537,34 @@ body.sielo-body{margin:0;background:#fcfcfd;overflow-x:hidden}
 .sielo.is-formcompact .sielo-about .actions .btn{width:100%}
 
 /* ---------- Instagram reel wheel ---------- */
+/* Each card shows only the video area of Instagram's player: the frame is wider than the card and shifted, so the
+   player's header, footer and black side bars fall outside the card. 0.703125 = (5/4) x (9/16). */
 .sielo-reels{padding:clamp(72px,9vw,120px) 0;background:linear-gradient(180deg,#fcfcfd 0%,#f1f8fc 100%);overflow:hidden}
 .sielo-reels .head{max-width:640px;margin:0 auto 40px;padding:0 clamp(20px,5vw,64px);text-align:center}
 .sielo-reels .head .eyebrow{margin:0 0 18px}
 .sielo-reels .head h2{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.08;color:#192042}
 .sielo-reels .head .sub{margin-top:14px;font-size:17px;line-height:1.6;color:#5c6270}
-.sielo-reels .stage{position:relative;--w:min(340px,82vw);--h:634px;height:var(--hmax,658px);max-width:100%;margin:0 auto}
+.sielo-reels .stage{position:relative;--w:min(330px,74vw);--vh:calc(var(--w) * 16 / 9);height:calc(var(--vh) + 12px);max-width:100%;margin:0 auto}
 .sielo-reels .wheel{position:absolute;inset:0}
-.sielo-reels .reel{--d:0;--a:0;--h:634px;position:absolute;top:0;left:50%;width:var(--w);height:var(--h);margin-left:calc(var(--w) / -2);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(25,32,66,.55);transform:translateX(calc(var(--d) * var(--w) * .62)) scale(calc(1 - var(--a) * .14));transform-origin:center 40%;filter:blur(calc(var(--a) * 3px));opacity:calc(1 - var(--a) * .22);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease,opacity .5s ease}
+.sielo-reels .reel{--d:0;--a:0;position:absolute;top:0;left:50%;width:var(--w);height:var(--vh);margin-left:calc(var(--w) / -2);border-radius:22px;overflow:hidden;background:#0f1430;box-shadow:0 30px 60px -30px rgba(25,32,66,.6);transform:translateX(calc(var(--d) * var(--w) * .66)) scale(calc(1 - var(--a) * .14));filter:blur(calc(var(--a) * 3px));opacity:calc(1 - var(--a) * .2);transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .5s ease,opacity .5s ease}
 .sielo-reels .reel.is-far{opacity:0;pointer-events:none}
-.sielo-reels .reel iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.sielo-reels .reel .pick{position:absolute;inset:0;border:0;padding:0;background:rgba(241,248,252,.18);cursor:pointer}
+.sielo-reels .reel iframe{position:absolute;display:block;max-width:none;border:0;background:#0f1430;width:calc(var(--w) / .703125);height:calc(var(--vh) + 54px + 260px);left:calc((var(--w) - var(--w) / .703125) / 2);top:-54px}
+.sielo-reels .reel .meta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:54px 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.62) 100%);color:#fff;pointer-events:none}
+.sielo-reels .reel .who{pointer-events:auto;font-size:13.5px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sielo-reels .reel .who:hover{color:#FAA781}
+.sielo-reels .reel .stats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sielo-reels .reel .stats li{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.sielo-reels .reel .stats svg{width:26px;height:26px;filter:drop-shadow(0 1px 4px rgba(0,0,0,.45))}
+.sielo-reels .reel .pick{position:absolute;inset:0;border:0;padding:0;background:rgba(241,248,252,.14);cursor:pointer}
 .sielo-reels .reel.is-front .pick{display:none}
 .sielo-reels .reel .pick:focus-visible{outline:3px solid #81D4FA;outline-offset:-3px}
-.sielo-reels .controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.sielo-reels .controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
 .sielo-reels .controls > button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(25,32,66,.2);background:#fff;color:#192042;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease,border-color .2s ease,opacity .2s ease}
 .sielo-reels .controls > button:hover{background:#D1F1FD;border-color:#81D4FA}
 .sielo-reels .controls > button:disabled{opacity:.35;cursor:default}
 .sielo-reels .dots{display:flex;gap:8px}
 .sielo-reels .dots button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:rgba(25,32,66,.2);cursor:pointer;transition:background .2s ease,width .2s ease}
 .sielo-reels .dots button.is-active{width:26px;border-radius:6px;background:#192042}
-.sielo-reels .follow{margin-top:28px;text-align:center}
+.sielo-reels .asof{margin-top:18px;text-align:center;font-size:12.5px;color:#7b818c}
+.sielo-reels .follow{margin-top:20px;text-align:center}
 @media (prefers-reduced-motion:reduce){.sielo-reels .reel{transition:none}}
