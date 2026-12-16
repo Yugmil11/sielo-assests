@@ -629,7 +629,19 @@
         if (a <= 2 && sec.__near) load(c);
       });
       // a reel that leaves the front is reset so it stops playing
-      if (user && prev !== cur) { var pf = cards[prev].querySelector('iframe'); if (pf.getAttribute('src')) pf.setAttribute('src', pf.getAttribute('data-src')); }
+      // a reel that was played and then leaves the front is reset so it stops; it fades out first and
+      // comes back once reloaded, so nothing flashes while the wheel is moving
+      if (user && prev !== cur && cards[prev].__touched) {
+        (function (c) {
+          var f = c.querySelector('iframe'); c.__touched = false;
+          f.style.opacity = '0';
+          setTimeout(function () {
+            var back = function () { f.removeEventListener('load', back); f.style.opacity = ''; };
+            f.addEventListener('load', back); setTimeout(back, 4000);
+            f.setAttribute('src', f.getAttribute('data-src'));
+          }, 560);
+        })(cards[prev]);
+      }
       dots.forEach(function (b, k) { b.classList.toggle('is-active', k === cur); b.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
       var p = sec.querySelector('[data-reels-prev]'), q = sec.querySelector('[data-reels-next]');
       if (p) p.disabled = cur === 0; if (q) q.disabled = cur === n - 1;
@@ -646,13 +658,16 @@
     var x0 = null, stage = sec.querySelector('.stage');
     stage.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
     stage.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
+    // clicking inside a reel moves focus into its frame; that is how we know it was played
+    function onBlur() { setTimeout(function () { var a = document.activeElement; cards.forEach(function (c) { if (c.querySelector('iframe') === a) c.__touched = true; }); }, 0); }
+    global.addEventListener('blur', onBlur);
     var obs = null;
     if (global.IntersectionObserver) {
       obs = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { sec.__near = true; show(cur); obs.disconnect(); } }); }, { rootMargin: '600px 0px' });
       obs.observe(sec);
     } else sec.__near = true;
     show(cur);
-    return { destroy: function () { if (obs) obs.disconnect(); } };
+    return { destroy: function () { global.removeEventListener('blur', onBlur); if (obs) obs.disconnect(); } };
   }
 
   // News & Insights: everything mountPage does, plus the category filter chips
