@@ -31,6 +31,7 @@ def nav(active):
   <div class="right">
     <div class="links">
 {pill('index.html', 'Home', 'home')}
+{pill('about.html', 'About', 'about')}
 {pill('index.html#people', 'People', 'people')}
 {pill('index.html#faq', 'FAQ', 'faq')}
 {pill('news.html', 'News', 'news')}
@@ -44,6 +45,7 @@ FOOTER = '''<footer class="sielo-footer">
   <div class="inner">
     <img src="media/logo.png" alt="Sielo Robotics">
     <div class="links">
+      <a href="about.html">About Us</a>
       <a href="news.html">News &amp; Insights</a>
       <a href="contact.html">Contact Us</a>
       <a href="terms.html">Terms of Use</a>

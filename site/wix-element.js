@@ -3,7 +3,7 @@
      https://yugmil11.github.io/sielo-assests/site/wix-element.js
    Tag name: sielo-arlo-site
    Attributes (Wix: Custom Element → Set Attributes):
-     page          home (default) | contact | involved | terms | privacy | news | article
+     page          home (default) | contact | involved | terms | privacy | news | article | about
      contact-url   Wix page path for Contact Us     (default /contact)
      involved-url  Wix page path for Get Involved   (default /get-involved)
      home-url      Wix page path for the home page  (default /)
@@ -11,6 +11,7 @@
      privacy-url   Wix page path for Privacy Policy (default /english-privacy-policy)
      news-url      Wix page path for News & Insights (default /news)
      article-url   Wix page path for the featured guide (default /wheelchair-mounted-robotic-arms)
+     about-url     Wix page path for About Us (default /about)
    The element renders the page in normal document flow (no iframe), loading markup,
    styles, images, video and the frame sequence from BASE.
 
@@ -24,8 +25,8 @@
     ? new URL('.', document.currentScript.src).href
     : 'https://yugmil11.github.io/sielo-assests/site/';
   var TAG = 'sielo-arlo-site';
-  var VERSION = '20261214g'; // bumped on every deploy so Wix and browsers fetch fresh files
-  var BODIES = { home: 'body.html', contact: 'contact-body.html', involved: 'involved-body.html', terms: 'terms-body.html', privacy: 'privacy-body.html', news: 'news-body.html', article: 'article-body.html' };
+  var VERSION = '20261216a'; // bumped on every deploy so Wix and browsers fetch fresh files
+  var BODIES = { home: 'body.html', contact: 'contact-body.html', involved: 'involved-body.html', terms: 'terms-body.html', privacy: 'privacy-body.html', news: 'news-body.html', article: 'article-body.html', about: 'about-body.html' };
   // Inside the Wix editor the preview frame is sized to its own content, so any height expressed in
   // viewport units (100vh, 300vh …) grows with the page and the element's measured height runs away.
   // Use fixed pixel heights there; the live site keeps the viewport-based layout.
@@ -41,6 +42,8 @@
   }
   // Set to true once the Wix pages /news and /wheelchair-mounted-robotic-arms exist; until then links to them are hidden.
   var NEWS_LIVE = true;
+  // Same for the Wix page /about.
+  var ABOUT_LIVE = false;
   var IN_EDITOR = editorMode();
   var EDITOR_CSS = '\n.sielo{min-height:0!important}' +
     '\n.sielo-page{min-height:900px!important}' +
@@ -96,7 +99,8 @@
         'terms.html': el.getAttribute('terms-url') || '/terms-of-use',
         'privacy.html': el.getAttribute('privacy-url') || '/english-privacy-policy',
         'news.html': el.getAttribute('news-url') || '/news',
-        'article.html': el.getAttribute('article-url') || '/wheelchair-mounted-robotic-arms'
+        'article.html': el.getAttribute('article-url') || '/wheelchair-mounted-robotic-arms',
+        'about.html': el.getAttribute('about-url') || '/about'
       };
       el.style.display = 'block';
       el.style.width = '100%';
@@ -137,16 +141,17 @@
         // point the site's own page links at the matching Wix pages (keeps ?interest=… and #section)
         el.querySelectorAll('a[href]').forEach(function (a) {
           var href = a.getAttribute('href');
-          var m = href.match(/^(index\.html|contact\.html|get-involved\.html|terms\.html|privacy\.html|news\.html|article\.html)(.*)$/);
+          var m = href.match(/^(index\.html|contact\.html|get-involved\.html|terms\.html|privacy\.html|news\.html|article\.html|about\.html)(.*)$/);
           if (!m) return;
           if (!NEWS_LIVE && (m[1] === 'news.html' || m[1] === 'article.html') && page !== 'news' && page !== 'article') { a.remove(); return; }
+          if (!ABOUT_LIVE && m[1] === 'about.html' && page !== 'about') { a.remove(); return; }
           var target = urls[m[1]], rest = m[2] || '';
           a.setAttribute('href', (target === '/' && rest.charAt(0) === '#') ? '/' + rest : target + rest);
         });
         var root = el.querySelector('#sielo-root');
         el.__site = page === 'home' ? window.SieloSite.mount(root, { base: BASE })
           : page === 'news' ? window.SieloSite.mountNews(root, { base: BASE })
-          : (page === 'terms' || page === 'privacy' || page === 'article') ? window.SieloSite.mountPage(root, { base: BASE })
+          : (page === 'terms' || page === 'privacy' || page === 'article' || page === 'about') ? window.SieloSite.mountPage(root, { base: BASE })
           : window.SieloSite.mountForm(root, { base: BASE, submit: el.submitToWix.bind(el) });
       }).catch(function (err) {
         el.innerHTML = '<p style="font-family:sans-serif;padding:24px">Sielo site failed to load: ' + err.message + '</p>';

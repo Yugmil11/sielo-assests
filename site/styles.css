@@ -455,3 +455,83 @@ body.sielo-body{margin:0;background:#fcfcfd;overflow-x:hidden}
 .sielo-news .featured .cover{position:relative;aspect-ratio:auto;height:100%;min-height:280px;min-width:0}
 .sielo-news .featured .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% center}
 .sielo.is-formcompact .sielo-news .featured .cover{aspect-ratio:16/9;height:auto;min-height:0}
+
+/* ---------- About page ---------- */
+.sielo-about{flex:1;background:#fcfcfd;color:#192042}
+.sielo-about .eyebrow{margin:0 0 14px;font-size:12px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#f28a5c}
+.sielo-about h1,.sielo-about h2{font-family:'Sielo','Montserrat',sans-serif;font-weight:700;color:#192042;letter-spacing:-.01em;text-wrap:balance}
+.sielo-about h1{font-size:clamp(38px,5.4vw,72px);line-height:1.02}
+.sielo-about h2{font-size:clamp(28px,3.2vw,44px);line-height:1.1}
+.sielo-about p{font-size:17px;line-height:1.72;color:#3b4258;text-wrap:pretty}
+.sielo-about figure{margin:0}
+.sielo-about figcaption{margin-top:12px;font-size:13px;line-height:1.5;color:#7b818c}
+.sielo-about img,.sielo-about video{width:100%;height:auto;border-radius:22px;background:#e9edf2}
+.sielo-about .hero{padding:clamp(48px,7vw,104px) clamp(20px,5vw,64px) 0;background:linear-gradient(180deg,#fcfcfd 0%,#f1f8fc 100%)}
+.sielo-about .hero .inner{max-width:820px;margin:0 auto;text-align:center}
+.sielo-about .hero .lead{margin-top:26px;font-size:18.5px;line-height:1.7}
+.sielo-about .hero .lead.strong{margin-top:18px;font-weight:600;color:#192042}
+.sielo-about .hero-media{max-width:1120px;margin:clamp(36px,5vw,60px) auto 0;transform:translateY(clamp(28px,4vw,56px));margin-bottom:0}
+.sielo-about .hero-media video{aspect-ratio:16/9;object-fit:cover;box-shadow:0 30px 60px -34px rgba(25,32,66,.5)}
+.sielo-about .hero-media figcaption{text-align:center}
+.sielo-about .clip{position:relative}
+.sielo-about .vid-toggle{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(25,32,66,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s ease,transform .2s ease}
+.sielo-about .vid-toggle:hover{background:rgba(25,32,66,.86);transform:scale(1.05)}
+.sielo-about .vid-toggle:focus-visible{outline:3px solid #81D4FA;outline-offset:2px}
+.sielo-about .vid-toggle svg{width:18px;height:18px;fill:currentColor}
+.sielo-about .vid-toggle .i-play{display:none}
+.sielo-about .vid-toggle.is-paused .i-play{display:block}
+.sielo-about .vid-toggle.is-paused .i-pause{display:none}
+.sielo-about .split{max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.sielo-about .hero + .split{padding-top:clamp(110px,13vw,190px)}
+.sielo-about .split .text p + p{margin-top:16px}
+.sielo-about .split .text h2{margin-bottom:20px}
+.sielo-about .split.flip{padding-top:0;align-items:start}
+.sielo-about .split.flip .media{position:sticky;top:96px}
+.sielo-about .split .media img{box-shadow:0 26px 50px -34px rgba(25,32,66,.5)}
+.sielo-about .statement{background:#D1F1FD;padding:clamp(56px,7vw,96px) clamp(20px,5vw,64px);text-align:center}
+.sielo-about .statement p{max-width:1000px;margin:0 auto;font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(28px,4.2vw,58px);line-height:1.08;letter-spacing:-.01em;color:#192042;text-wrap:balance}
+.sielo-about .statement span{color:#e0703f}
+.sielo-about .community{max-width:1240px;margin:0 auto;padding:clamp(64px,8vw,120px) clamp(20px,5vw,64px)}
+.sielo-about .community .head{text-align:center;max-width:760px;margin:0 auto}
+.sielo-about .community .cols{max-width:1040px;margin:28px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.sielo-about .pair{margin-top:clamp(36px,5vw,60px);display:flex;gap:clamp(14px,2vw,24px);align-items:flex-start}
+.sielo-about .pair .wide{flex:1600 1 0;min-width:0}
+.sielo-about .pair .tall{flex:778 1 0;min-width:0}
+.sielo-about .pair .wide img{aspect-ratio:16/9;object-fit:cover}
+.sielo-about .pair .tall img{aspect-ratio:1100/1273;object-fit:cover}
+.sielo-about .stats{margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.sielo-about .stats div{display:flex;flex-direction:column-reverse;align-items:center;gap:6px;padding:clamp(22px,3vw,36px) 16px;border-radius:22px;background:#fff;border:1px solid rgba(25,32,66,.08);box-shadow:0 18px 40px -34px rgba(25,32,66,.45);text-align:center}
+.sielo-about .stats dd{margin:0;font-family:'Sielo','Montserrat',sans-serif;font-weight:700;font-size:clamp(40px,5.4vw,72px);line-height:1;color:#192042}
+.sielo-about .stats dt{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5c6270}
+.sielo-about .today{background:#192042;padding:clamp(64px,8vw,120px) clamp(20px,5vw,64px)}
+.sielo-about .today .inner{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.sielo-about .today video{aspect-ratio:9/16;object-fit:cover;background:#0f1430}
+.sielo-about .today figcaption{color:rgba(255,255,255,.62)}
+.sielo-about .today .eyebrow{color:#FAA781}
+.sielo-about .today h2{color:#fff;margin-bottom:22px}
+.sielo-about .today p{color:rgba(255,255,255,.84)}
+.sielo-about .today .name{margin-top:22px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);font-size:19px;line-height:1.6;color:#fff}
+.sielo-about .today .name strong{color:#81D4FA}
+.sielo-about .today .vid-toggle{background:rgba(255,255,255,.2)}
+.sielo-about .today .vid-toggle:hover{background:rgba(255,255,255,.34)}
+.sielo-about .split.arlo .media img{aspect-ratio:16/10;object-fit:cover}
+.sielo-about .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.sielo-about .closing{padding:0 clamp(20px,5vw,64px) clamp(72px,9vw,120px)}
+.sielo-about .closing .inner{max-width:1112px;margin:0 auto;padding:clamp(40px,6vw,80px) clamp(24px,5vw,72px);border-radius:28px;background:linear-gradient(135deg,#D1F1FD 0%,#FDE4D8 100%);text-align:center}
+.sielo-about .closing p{max-width:720px;margin:20px auto 0;color:#192042}
+.sielo-about .closing .actions{justify-content:center}
+.sielo-about .closing .btn-ghost{background:rgba(255,255,255,.55)}
+.sielo.is-tablet .sielo-about .split{gap:36px}
+.sielo.is-tablet .sielo-about .today .inner{grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:40px}
+.sielo.is-formcompact .sielo-about .split,.sielo.is-formcompact .sielo-about .community .cols,.sielo.is-formcompact .sielo-about .today .inner{grid-template-columns:minmax(0,1fr)}
+.sielo.is-formcompact .sielo-about .split{gap:26px}
+.sielo.is-formcompact .sielo-about .split.flip .media{position:static;order:-1}
+.sielo.is-formcompact .sielo-about .split.flip{padding-top:0}
+.sielo.is-formcompact .sielo-about .hero .lead{font-size:17px}
+.sielo.is-formcompact .sielo-about .pair{flex-direction:column}
+.sielo.is-formcompact .sielo-about .pair .wide,.sielo.is-formcompact .sielo-about .pair .tall{flex:none;width:100%}
+.sielo.is-formcompact .sielo-about .stats{grid-template-columns:minmax(0,1fr)}
+.sielo.is-formcompact .sielo-about .today .media{max-width:300px;margin:0 auto}
+.sielo.is-formcompact .sielo-about .today figcaption{text-align:center}
+.sielo.is-formcompact .sielo-about img,.sielo.is-formcompact .sielo-about video{border-radius:16px}
+.sielo.is-formcompact .sielo-about .actions .btn{width:100%}

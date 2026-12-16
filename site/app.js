@@ -539,6 +539,9 @@
       root.querySelectorAll('[src]').forEach(function (el) {
         var v = el.getAttribute('src'); if (v && /^media\//.test(v)) el.setAttribute('src', base + v);
       });
+      root.querySelectorAll('[poster]').forEach(function (el) {
+        var v = el.getAttribute('poster'); if (v && /^media\//.test(v)) el.setAttribute('poster', base + v);
+      });
     }
     var fc = null, tb = null;
     function onResize() {
@@ -568,7 +571,40 @@
         });
       });
     }
-    return { destroy: function () { global.removeEventListener('resize', onResize); if (tocObs) tocObs.disconnect(); } };
+    // short silent clips (About page): play only while on screen, with a pause button; no autoplay when
+    // the visitor's device asks for reduced motion
+    var clips = Array.prototype.slice.call(root.querySelectorAll('video[data-inview]'));
+    var vidObs = null;
+    if (clips.length) {
+      var calm = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      clips.forEach(function (v) {
+        v.muted = true; v.defaultMuted = true; v.playsInline = true;
+        var btn = v.parentNode.querySelector('.vid-toggle');
+        var sync = function () {
+          if (!btn) return;
+          btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false');
+          btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+          btn.classList.toggle('is-paused', v.paused);
+        };
+        v.__userPaused = calm;
+        if (btn) btn.addEventListener('click', function () {
+          if (v.paused) { v.__userPaused = false; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.__userPaused = true; v.pause(); }
+        });
+        v.addEventListener('play', sync); v.addEventListener('pause', sync); sync();
+      });
+      if (global.IntersectionObserver) {
+        vidObs = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var v = e.target;
+            if (e.isIntersecting && !v.__userPaused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            else if (!e.isIntersecting) v.pause();
+          });
+        }, { threshold: 0.35 });
+        clips.forEach(function (v) { vidObs.observe(v); });
+      }
+    }
+    return { destroy: function () { global.removeEventListener('resize', onResize); if (tocObs) tocObs.disconnect(); if (vidObs) vidObs.disconnect(); } };
   }
 
   // News & Insights: everything mountPage does, plus the category filter chips

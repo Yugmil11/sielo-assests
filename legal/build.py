@@ -58,6 +58,7 @@ NAV = '''<nav class="sielo-subnav">
   <div class="right">
     <div class="links">
       <a href="index.html" class="pill">Home</a>
+      <a href="about.html" class="pill">About</a>
       <a href="index.html#people" class="pill">People</a>
       <a href="index.html#faq" class="pill">FAQ</a>
       <a href="news.html" class="pill">News</a>
@@ -70,6 +71,7 @@ FOOTER = '''<footer class="sielo-footer">
   <div class="inner">
     <img src="media/logo.png" alt="Sielo Robotics">
     <div class="links">
+      <a href="about.html">About Us</a>
       <a href="news.html">News &amp; Insights</a>
       <a href="contact.html">Contact Us</a>
       <a href="terms.html">Terms of Use</a>
